@@ -1,0 +1,61 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: app-1
+  labels:
+    app: app-1
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: app-1
+  template:
+    metadata:
+      labels:
+        app: app-1
+    spec:
+      containers:
+      - name: app-1
+        image: hanumanth897/app-1
+        ports:
+        - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: app-1
+  labels:
+    app: app-1
+spec: 
+  # Service uses following labels to select the appropriate pods
+  selector:
+    app: app-1
+  ports:
+    - protocol: TCP
+      port: 80 #service port
+      targetPort: 80 #container port
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: app-1
+  annotations:
+    alb.ingress.kubernetes.io/scheme: internet-facing
+    alb.ingress.kubernetes.io/target-type: ip
+    alb.ingress.kubernetes.io/listen-ports: '[{"HTTP": 443}]'
+    alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-southeast-2:178055956973:certificate/0ac69d10-3b31-4cad-823d-22c6c91cc9d3
+    alb.ingress.kubernetes.io/tags: '{"Environment":"Testing"}'
+
+spec:
+  ingressClassName: alb
+  rules:
+  - host: "app1.chinnimaha.online"
+    http:
+      paths:
+      - path: "/"
+        pathType: Prefix
+        backend:
+          service:
+            name: app-1
+            port:
+              number: 80
