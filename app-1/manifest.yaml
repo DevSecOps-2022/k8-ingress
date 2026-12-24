@@ -45,7 +45,7 @@ metadata:
     alb.ingress.kubernetes.io/listen-ports: '[{"HTTPS": 443}]'
     alb.ingress.kubernetes.io/certificate-arn: arn:aws:acm:ap-southeast-2:178055956973:certificate/0ac69d10-3b31-4cad-823d-22c6c91cc9d3
     alb.ingress.kubernetes.io/tags: Environment=Testing
-
+    alb.ingress.kubernetes.io/group.name: roboshop
 spec:
   ingressClassName: alb
   rules:
