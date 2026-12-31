@@ -1,0 +1,14 @@
+apiVersion: gateway.k8s.aws/v1
+kind: LoadBalancerConfiguration
+metadata:
+  name: roboshop-lbc
+  namespace: roboshop
+spec:
+  scheme: internet-facing
+  listenerConfigurations:
+  - port: 80
+    protocol: HTTP
+  - port: 443
+    protocol: HTTPS
+    defaultCertificates: arn:aws:acm:ap-southeast-2:178055956973:certificate/0ac69d10-3b31-4cad-823d-22c6c91cc9d3
+  
