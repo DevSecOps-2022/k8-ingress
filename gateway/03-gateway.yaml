@@ -6,7 +6,7 @@ metadata:
 spec:
   gatewayClassName: aws-alb
   infrastructure:
-    parameterRef:
+    parametersRef:
       group: gateway.k8s.aws
       kind: LoadBalancerConfiguration
       name: roboshop-lbc
