@@ -7,5 +7,4 @@ spec:
   scheme: internet-facing
   listenerConfigurations:
   - protocolPort: HTTPS:443
-    Certificates: arn:aws:acm:ap-southeast-2:178055956973:certificate/0ac69d10-3b31-4cad-823d-22c6c91cc9d3
-  
+    certificates: arn:aws:acm:ap-southeast-2:178055956973:certificate/0ac69d10-3b31-4cad-823d-22c6c91cc9d3
