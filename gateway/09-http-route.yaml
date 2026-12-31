@@ -1,0 +1,25 @@
+apiVersion: gateway.networking.k8s.io/v1
+kind: HTTPRoute
+metadata:
+  name: app2
+  namespace: roboshop
+spec:
+  hostnames: 
+    - app2.chinnimaha.online
+  parentRefs:
+    - group: gateway.networking.k8s.io
+      kind: Gateway
+      name: roboshop
+      namespace: roboshop
+      sectionName: https
+  rules:
+  - backendRefs:
+    - name: app2
+      kind: Service
+      port: 80
+      group: ""
+      weight: 1
+    matches:
+    - path: 
+        value: /
+        type: PathPrefix
