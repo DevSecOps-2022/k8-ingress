@@ -3,4 +3,4 @@ kind: GatewayClass
 metadata:
   name: aws-alb
 spec:
-  controller: gateway.k8s.aws/alb
+  controllerName: gateway.k8s.aws/alb
