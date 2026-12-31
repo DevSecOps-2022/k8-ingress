@@ -1,4 +1,4 @@
-apiVersion: gateway.k8.aws/v1
+apiVersion: gateway.k8s.aws/v1
 kind: TargetGroupConfiguration
 metadata:
   name: app1
